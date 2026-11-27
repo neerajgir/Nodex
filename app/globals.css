@@ -106,6 +106,12 @@
     font-family: var(--font-heading);
   }
 
+  /* Amber selection, so text highlights belong to the map palette. */
+  ::selection {
+    background: oklch(0.74 0.16 55 / 0.35);
+    color: var(--foreground);
+  }
+
   /* Doc headings belong to the document, so they keep the editor's own font. */
   .bn-container :is(h1, h2, h3) {
     font-family: inherit;

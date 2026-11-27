@@ -23,17 +23,17 @@ const SiteHeader = () => {
         </Link>
         {isLandingPage && (
             <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-                <Link href="product"
+                <Link href="#product"
                 className="transition-colors hover:text-foreground"
                 >
                     Product
                 </Link>
-                <Link href="how-it-works"
+                <Link href="#how-it-works"
                 className="transition-colors hover:text-foreground"
                 >
                     How it Works
                 </Link>
-                <Link href="pricing"
+                <Link href="#pricing"
                 className="transition-colors hover:text-foreground"
                 >
                     Pricing
