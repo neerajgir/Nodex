@@ -4,6 +4,8 @@ import { FileText, SquareKanban, Workflow, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { SurfaceMockView } from "@/components/landing/SurfaceMock";
 import { landing, type SurfaceIcon } from "@/app/_data/landing";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PricingTable } from "@clerk/nextjs";
 
 const surfaceIcons: Record<SurfaceIcon, LucideIcon> = {
   workflow: Workflow,
@@ -17,6 +19,9 @@ const Diamond = ({ className = "" }: { className?: string }) => (
     className={`size-1.5 rotate-45 bg-primary ${className}`}
   />
 );
+
+const PRICING_TAB = 
+  "rounded-full px-5 py-1.5 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground"
 
 export default function Home() {
   const { hero, audiences, features, howItWorks, pricing, closing, footer } =
@@ -204,19 +209,19 @@ export default function Home() {
       {/* Pricing placeholder */}
       <section id={pricing.id} className="border-t border-border">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <h2 className="max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl">
+          <h2 className="max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl mb-12">
             {pricing.heading.lead}
             <span className="text-primary">{pricing.heading.accent}</span>
           </h2>
 
-          <div className="survey-frame mt-10 max-w-xl rounded-2xl border border-border bg-card px-6 py-8 sm:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
-              {pricing.placeholder.badge}
-            </span>
-            <p className="mt-4 text-base text-muted-foreground">
-              {pricing.placeholder.note}
-            </p>
-          </div>
+          <Tabs defaultValue="user" className="mx-auto max-w-5xl items-center gap-10">
+  <TabsList className="h-auto rounded-full border border-white/10 bg-white/3 p-1">
+    <TabsTrigger value="user" className={PRICING_TAB}>Personal</TabsTrigger>
+    <TabsTrigger value="organization" className={PRICING_TAB}>Team</TabsTrigger>
+  </TabsList>
+  <TabsContent value="user" className="w-full"><PricingTable for="user"/></TabsContent>
+  <TabsContent value="organization" className="w-full"><PricingTable for="organization" /></TabsContent>
+</Tabs>
         </div>
       </section>
 
